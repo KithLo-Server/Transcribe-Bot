@@ -8,6 +8,7 @@ import tempfile
 import types
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import _bootstrap  # noqa: F401
 
@@ -648,7 +649,8 @@ class FlowTests(unittest.TestCase):
         session.fmt = None
         session.refine = True
 
-        asyncio.run(handlers._finalize(self.bot, 1, session))
+        with mock.patch.object(config, "REFINE_CHUNK_TOKENS", 4000):
+            asyncio.run(handlers._finalize(self.bot, 1, session))
 
         self.assertEqual(session.stage, handlers.MANUAL_RESPONSE_STAGE)
         self.assertEqual(
@@ -710,7 +712,11 @@ class FlowTests(unittest.TestCase):
         ]
         update = FakeUpdate("not json")
 
-        asyncio.run(handlers.handle_text(update, FakeContext(self.bot)))
+        with (
+            mock.patch.object(config, "REFINE_CHUNK_TOKENS", 4000),
+            mock.patch.object(config, "REFINE_CHUNK_HARD_TOKENS", 6000),
+        ):
+            asyncio.run(handlers.handle_text(update, FakeContext(self.bot)))
 
         self.assertIn("automatic chunking", update.message.replies[-1][0])
         self.assertGreater(len(session.manual_steps), 1)

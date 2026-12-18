@@ -138,8 +138,8 @@ All settings are environment variables read by `src/config.py`.
 | `GEMINI_RETRY_WINDOW_SECONDS` | `900` | Total time refinements keep retrying transient Gemini quota/model failures before prompting the user. |
 | `CPU_THREADS` | `4` | CPU threads for transcription and model inference. |
 | `REFINE_CONCURRENCY` | `10` | Maximum concurrent refinement jobs. |
-| `REFINE_CHUNK_TOKENS` | `4000` | Target chunk size for refinement. |
-| `REFINE_CHUNK_HARD_TOKENS` | `6000` | Hard chunk size limit before forcing a split. |
+| `REFINE_CHUNK_TOKENS` | `32000` | Target chunk size for refinement. |
+| `REFINE_CHUNK_HARD_TOKENS` | `48000` | Hard chunk size limit before forcing a split. |
 | `DATA_DIR` | `/data/bot` | Root directory for uploads, cache, and state. |
 | `SECURITY_QUESTIONS_FILE` | `$DATA_DIR/security_questions.json` | Path to the authentication questions file. |
 | `MAX_UPLOAD_BYTES` | `2147483648` (2 GiB) | Maximum accepted upload size. |

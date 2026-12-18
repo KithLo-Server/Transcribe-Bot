@@ -1036,6 +1036,7 @@ class TokenCountingTests(unittest.TestCase):
             return []
 
         with (
+            mock.patch.object(core.config, "REFINE_CHUNK_TOKENS", 100),
             mock.patch.object(
                 core,
                 "_request_text_plan",
