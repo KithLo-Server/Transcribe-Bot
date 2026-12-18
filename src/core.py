@@ -117,7 +117,7 @@ def _load_models() -> None:
     with _model_lock:
         if _whisper_model is None:
             _whisper_model = WhisperModel(
-                "medium.en",
+                "distil-small.en",
                 device="cpu",
                 compute_type="int8",
                 cpu_threads=config.CPU_THREADS,

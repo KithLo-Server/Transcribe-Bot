@@ -32,7 +32,7 @@ A Telegram bot that transcribes audio and video, optionally refines the result w
 2. The user uploads one or more media files or `.txt`/`.srt` documents.
 3. The bot walks through language, output format, Chinese format, refinement, and related options, then shows a confirmation summary.
 4. On confirmation, files enter a priority queue:
-   - English is transcribed with `faster-whisper` (`medium.en`).
+   - English is transcribed with `faster-whisper` (`distil-small.en`).
    - Cantonese and Mandarin are transcribed with FunASR `SenseVoiceSmall`, including VAD and punctuation models.
 5. Raw transcriptions are cached and delivered as Telegram documents.
 6. If refinement is enabled, Gemini refines the text, splitting long inputs into planned chunks when needed.
