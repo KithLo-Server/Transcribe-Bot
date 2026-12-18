@@ -640,7 +640,7 @@ class PriorityQueueTests(unittest.TestCase):
         self.assertEqual(state.jobs_by_id["boom"].retry_message_id, 1)
         self.assertEqual(len(bot.messages), 1)
         _, text, markup = bot.messages[0]
-        self.assertIn("AI refinement failed", text)
+        self.assertIn("AI refinement for boom.mp3 failed", text)
         self.assertIn("quota", text)
         self.assertIsNotNone(markup)
         button = markup.inline_keyboard[0][0]
@@ -668,6 +668,7 @@ class PriorityQueueTests(unittest.TestCase):
         self.assertEqual(len(bot.messages), 1)
         _, text, markup = bot.messages[0]
         self.assertIn("Gemini quota is exhausted", text)
+        self.assertIn("quota.mp3", text)
         self.assertIn("UTC", text)
         self.assertIsNotNone(markup)
         button = markup.inline_keyboard[0][0]
@@ -709,6 +710,7 @@ class PriorityQueueTests(unittest.TestCase):
         self.assertEqual(len(bot.messages), 1)
         _, text, markup = bot.messages[0]
         self.assertIn("temporarily unavailable", text)
+        self.assertIn("cooldown.mp3", text)
         self.assertIn("UTC", text)
         self.assertIsNotNone(markup)
         button = markup.inline_keyboard[0][0]
@@ -775,6 +777,7 @@ class PriorityQueueTests(unittest.TestCase):
         self.assertEqual(len(bot.messages), 1)
         _, text, markup = bot.messages[0]
         self.assertIn("Gemini quota is exhausted", text)
+        self.assertIn("expired.mp3", text)
         self.assertIsNotNone(markup)
 
     def test_retry_refinement_resets_retry_window(self):

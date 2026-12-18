@@ -393,6 +393,7 @@ class JobManager:
                     refinement.locale,
                     message_key,
                     reset_at=self._quota_reset_time(retry_after),
+                    file_name=refinement.file_name,
                 ),
             )
             return
@@ -416,6 +417,7 @@ class JobManager:
                     refinement.locale,
                     message_key,
                     reset_at=self._quota_reset_time(retry_after),
+                    file_name=refinement.file_name,
                 ),
             )
             return
@@ -848,6 +850,7 @@ class JobManager:
                     refinement.locale,
                     "job.refine_failed",
                     error=exc,
+                    file_name=refinement.file_name,
                 )
                 await self._fail_refinement(job_id, refinement, text)
                 return

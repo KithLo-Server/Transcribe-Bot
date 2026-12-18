@@ -287,16 +287,17 @@ _EN = {
     ),
     "job.refining": "Refining {file_name}...",
     "job.refine_failed": (
-        "AI refinement failed: {error}\n\n"
+        "AI refinement for {file_name} failed: {error}\n\n"
         "Press Retry to run it again."
     ),
     "job.quota_exhausted": (
-        "Gemini quota is exhausted. It should reset around {reset_at}.\n\n"
-        "Press Retry after that."
+        "Gemini quota is exhausted while refining {file_name}. "
+        "It should reset around {reset_at}.\n\nPress Retry after that."
     ),
     "job.model_unavailable": (
-        "Gemini model is temporarily unavailable. It should recover around "
-        "{reset_at}.\n\nPress Retry after that."
+        "Gemini model is temporarily unavailable while refining "
+        "{file_name}. It should recover around {reset_at}.\n\n"
+        "Press Retry after that."
     ),
     "job.cache_existing_raw": (
         "Existing transcription found for {file_name}. "
@@ -520,14 +521,14 @@ _ZH_HANS = {
     ),
     "job.refining": "正在精修 {file_name}...",
     "job.refine_failed": (
-        "AI 精修失败：{error}\n\n按“重试”再次运行。"
+        "AI 精修 {file_name} 失败：{error}\n\n按“重试”再次运行。"
     ),
     "job.quota_exhausted": (
-        "Gemini 配额已用尽，预计将于 {reset_at} 重置。\n\n"
+        "精修 {file_name} 时 Gemini 配额已用尽，预计将于 {reset_at} 重置。\n\n"
         "请在重置后按“重试”。"
     ),
     "job.model_unavailable": (
-        "Gemini 模型暂时不可用，预计将于 {reset_at} 恢复。\n\n"
+        "精修 {file_name} 时 Gemini 模型暂时不可用，预计将于 {reset_at} 恢复。\n\n"
         "请在恢复后按“重试”。"
     ),
     "job.cache_existing_raw": (
@@ -744,14 +745,14 @@ _ZH_HANT = {
     ),
     "job.refining": "正在精修 {file_name}...",
     "job.refine_failed": (
-        "AI 精修失敗：{error}\n\n按「重試」再次執行。"
+        "AI 精修 {file_name} 失敗：{error}\n\n按「重試」再次執行。"
     ),
     "job.quota_exhausted": (
-        "Gemini 配額已用盡，預計將於 {reset_at} 重置。\n\n"
+        "精修 {file_name} 時 Gemini 配額已用盡，預計將於 {reset_at} 重置。\n\n"
         "請在重置後按「重試」。"
     ),
     "job.model_unavailable": (
-        "Gemini 模型暫時不可用，預計將於 {reset_at} 恢復。\n\n"
+        "精修 {file_name} 時 Gemini 模型暫時不可用，預計將於 {reset_at} 恢復。\n\n"
         "請在恢復後按「重試」。"
     ),
     "job.cache_existing_raw": (
